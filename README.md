@@ -60,8 +60,6 @@ And perhaps, eventually, reach a point where Orfeas can go to sleep and actually
 
 A growing collection of my encounters with Linux. Some victorious, some ongoing, some deeply humbling.
 
-## The Journal
-
 | First encountered | Codename | Incident | Status |
 |---|---|---|---|
 | TBD | Orfeas, Not Morfeas | Sleep and suspend failures | Unresolved |
