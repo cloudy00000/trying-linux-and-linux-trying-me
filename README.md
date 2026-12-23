@@ -67,3 +67,5 @@ A growing collection of my encounters with Linux. Some victorious, some ongoing,
 | Dec 2026 | I Swear I Study Here | UniBo OpenVPN failure | Resolved |
 | Dec 2026 | Blue-Edentulism | Bluetooth instability and Quickshell log flooding | Partially resolved |
 | Dec 2026 | Ctrl+Crisis | Clipboard service restart loop | In progress |
+| Dec 2026 | Klost in the sause | Caelestia workspace tracker incompatibility with KDA Kwin |
+
