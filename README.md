@@ -25,7 +25,7 @@ This will probably explain some of the problems documented here.
 | Desktop customisation | Caelestia KDE |
 | Filesystem | Btrfs with LUKS encryption |
 | Shell | Bash |
-| Text editor | Vim |
+
 
 The original idea was to have a personal, portable bioinformatics workstation. Somewhere I could develop, run analyses and experiment without interfering with my Windows installation, Ikaros.
 
