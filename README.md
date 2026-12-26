@@ -42,7 +42,6 @@ Orfeas is not alone. Two of my personal projects live inside its terminal:
 
 Because apparently a functional terminal was not enough. You can find these projects on my other repos.
 
-Eventually, this repository will also catalogue my shell configuration, Bash profiles, aliases and other customisations that make Orfeas feel like my own.
 
 ## About this repository
 
@@ -52,7 +51,7 @@ Each entry follows a problem I encountered, my attempts to diagnose it, the thin
 
 Some problems remain unresolved. Some solutions are temporary. Some might turn out to be entirely unnecessary.
 
-The point is to document the process honestly and learn something along the way.
+The point is to document the process and maybe learn something along the way.
 
 And perhaps, eventually, reach a point where Orfeas can go to sleep and actually wake up again. (it cannot for now)
 
@@ -60,12 +59,14 @@ And perhaps, eventually, reach a point where Orfeas can go to sleep and actually
 
 A growing collection of my encounters with Linux. Some victorious, some ongoing, some deeply humbling.
 
-| First encountered | Codename | Incident | Status |
+
+| # | Incident | Date | Status |
 |---|---|---|---|
-| TBD | Orfeas, Not Morfeas | Sleep and suspend failures | Unresolved |
-| TBD | The Two-Body Problem | NVIDIA and hybrid graphics | Under investigation |
-| Dec 2026 | I Swear I Study Here | UniBo OpenVPN failure | Resolved |
-| Dec 2026 | Blue-Edentulism | Bluetooth instability and Quickshell log flooding | Partially resolved |
-| Dec 2026 | Ctrl+Crisis | Clipboard service restart loop | In progress |
-| Dec 2026 | Klost in the sause | Caelestia workspace tracker incompatibility with KDA Kwin | Under investigation |
+| 01 | Orfeas, Not Morfeas | December 2026 | Avoiding |
+| 02 | The Two-Body Problem | December 2026 | Temporarily stabilised |
+| 03 | I Swear I Study Here | December 2026 | Resolved |
+| 04 | Blue-Edentulism | December 2026 | Partially resolved |
+| 05 | Ctrl+Crisis | December 2026 | Functional monitored |
+| 06 | Klost in the Sauce | December 2026 | Unresolved |
+| 07 | Losing Connection | December 2026 | Recovered cause unconfirmed |
 
