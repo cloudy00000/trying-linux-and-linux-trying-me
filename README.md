@@ -59,14 +59,14 @@ And perhaps, eventually, reach a point where Orfeas can go to sleep and actually
 
 A growing collection of my encounters with Linux. Some victorious, some ongoing, some deeply humbling.
 
+## The Journal
 
-| # | Incident | Date | Status |
-|---|---|---|---|
-| 01 | Orfeas, Not Morfeas | December 2026 | Avoiding |
-| 02 | The Two-Body Problem | December 2026 | Temporarily stabilised |
-| 03 | I Swear I Study Here | December 2026 | Resolved |
-| 04 | Blue-Edentulism | December 2026 | Partially resolved |
-| 05 | Ctrl+Crisis | December 2026 | Functional monitored |
-| 06 | Klost in the Sauce | December 2026 | Unresolved |
-| 07 | Losing Connection | December 2026 | Recovered cause unconfirmed |
-
+| # | Codename | Description | Date | Status |
+|---|---|---|---|---|
+| 01 | 12/2026 | Orfeas, Not Morfeas | Suspend and resume failures | Unresolved |
+| 02 | 12/2026 | The Two-Body Problem | Hybrid graphics, Nouveau failures and GPU power management | Temporarily stabilised |
+| 03 | 12/2026 | I Swear I Study Here | UniBo VPN connection failure |  Resolved |
+| 04 | 12/2026 | Blue-Edentulism | Bluetooth audio failures and Quickshell log flooding | Partially resolved |
+| 05 | 12/2026 | Ctrl+Crisis | Clipboard persistence and service restart loop | Functional and monitored |
+| 06 | 12/2026 | Klost in the Sauce | KWin tracker plugin incompatibility | Unresolved |
+| 07 | 12/2026 | Losing Connection | Wi-Fi connection failure through the graphical interface | Recovered |
