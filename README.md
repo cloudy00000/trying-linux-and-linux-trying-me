@@ -61,7 +61,7 @@ A growing collection of my encounters with Linux. Some victorious, some ongoing,
 
 ## The Journal
 
-| # | Codename | Description | Date | Status |
+| # | Date | Codename | Description | Status |
 |---|---|---|---|---|
 | 01 | 12/26 | Orfeas, Not Morfeas | Suspend and resume failures | Unresolved |
 | 02 | 12/26 | The Two-Body Problem | Hybrid graphics, Nouveau failures and GPU power management | Temporarily stabilised |
