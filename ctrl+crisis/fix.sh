@@ -1,134 +1,86 @@
 #!/usr/bin/env bash
 
-# Ctrl+Crisis - Caelestia clipboard compatibility fix
-# System: Fedora 44 / KDE Plasma / Wayland
-# Run as a normal user, not with sudo.
+# Ctrl+Crisis
+# Fedora 44 / KDE Plasma / Caelestia
+# December 2026
+#
+# Record of the clipboard compatibility repair.
+# Commands are intended to be reviewed and run individually.
 
-set -euo pipefail
+# 1. Stop the failing clipboard service.
 
-version=0.5.0
-commit=e26fde01c13922e3a65049dafb7d5adfbc52626e
-unit=cliphist.service
+systemctl --user disable --now cliphist.service
 
-prefix="$HOME/.local/opt/wl-clip-persist-$version"
-dropin="$HOME/.config/systemd/user/$unit.d/90-local-persist.conf"
+# 2. Install the development tools.
+# Meson and Wayland protocol headers were installed during
+# the first investigation, but were not needed for the final fix.
 
-fail() {
-    printf 'Error: %s\n' "$*" >&2
-    exit 1
-}
+sudo dnf install meson wayland-protocols-devel rust cargo
 
-# 1. Check prerequisites
+# 3. Download wl-clip-persist 0.5.0.
 
-[[ $EUID -ne 0 ]] || fail 'Do not run with sudo.'
-[[ -n ${WAYLAND_DISPLAY:-} ]] || fail 'Run inside your Wayland session.'
+mkdir -p ~/src
+cd ~/src
 
-for cmd in git cargo rustc cc /usr/bin/wl-paste /usr/bin/cliphist; do
-    command -v "$cmd" >/dev/null 2>&1 ||
-        fail "Missing dependency: $cmd"
-done
-
-[[ -f "$HOME/.config/systemd/user/$unit" ]] ||
-    fail 'Caelestia clipboard service not found.'
-
-[[ -x "$HOME/.local/bin/caelestia-cliphist" ]] ||
-    fail 'Caelestia clipboard helper not found.'
-
-systemctl --user is-active --quiet graphical-session.target ||
-    fail 'Graphical session is not ready.'
-
-# Create a temporary build directory and clean it up on exit.
-
-work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
-
-# 2. Prepare the service override
-
-cat > "$work/override.conf" <<'CONF'
-[Unit]
-StartLimitIntervalSec=60s
-StartLimitBurst=3
-
-[Service]
-Environment="PATH=%h/.local/opt/wl-clip-persist-0.5.0/bin:/usr/bin"
-RestartSec=5s
-CONF
-
-# Do not overwrite a different existing configuration.
-
-if [[ -e "$dropin" || -L "$dropin" ]]; then
-    cmp -s "$work/override.conf" "$dropin" ||
-        fail "Different existing override: $dropin"
-fi
-
-# 3. Download and compile the tested upstream release
-
-git clone --depth 1 --branch "v$version" \
+git clone --depth 1 --branch v0.5.0 \
     https://github.com/Linus789/wl-clip-persist.git \
-    "$work/source"
+    wl-clip-persist-0.5.0
 
-[[ $(git -C "$work/source" rev-parse HEAD) == "$commit" ]] ||
-    fail 'Unexpected source revision.'
+cd wl-clip-persist-0.5.0
 
-(
-    cd "$work/source"
-    cargo build --release --locked --jobs 4
-)
+# 4. Compile and verify the version.
 
-# 4. Install locally without modifying Fedora packages
+cargo build --release --locked --jobs 4
 
-install -Dm755 \
-    "$work/source/target/release/wl-clip-persist" \
-    "$prefix/bin/wl-clip-persist"
+./target/release/wl-clip-persist --version
 
-"$prefix/bin/wl-clip-persist" --version
+# 5. Test compatibility with KDE.
+# Expected exit code: 124 (timeout).
 
-if [[ ! -e "$dropin" ]]; then
-    install -Dm644 "$work/override.conf" "$dropin"
-fi
+timeout --kill-after=2s 15s \
+    ./target/release/wl-clip-persist --clipboard regular
 
-# 5. Reload and start the repaired clipboard service
+echo "Exit code: $?"
+
+# 6. Install the executable locally.
+
+install -Dm755 target/release/wl-clip-persist \
+    ~/.local/opt/wl-clip-persist-0.5.0/bin/wl-clip-persist
+
+# 7. Create the systemd service override.
+
+mkdir -p ~/.config/systemd/user/cliphist.service.d
+
+vim ~/.config/systemd/user/cliphist.service.d/90-local-persist.conf
+
+# Contents of the configuration file:
+#
+# [Unit]
+# StartLimitIntervalSec=60s
+# StartLimitBurst=3
+#
+# [Service]
+# Environment="PATH=%h/.local/opt/wl-clip-persist-0.5.0/bin:/usr/bin"
+# RestartSec=5s
+
+# 8. Reload and start the clipboard service.
 
 systemctl --user daemon-reload
-
-if systemctl --user is-failed --quiet "$unit"; then
-    systemctl --user reset-failed "$unit"
-fi
-
-systemctl --user restart "$unit"
+systemctl --user start cliphist.service
 
 sleep 15
 
-# 6. Verify service status
+# 9. Verify the service.
 
-systemctl --user show "$unit" \
-    -p ActiveState \
-    -p SubState \
-    -p NRestarts \
-    -p MemoryCurrent
+systemctl --user status cliphist.service --no-pager
 
-systemctl --user is-active --quiet "$unit" ||
-    fail 'Clipboard service is not running.'
+systemctl --user show cliphist.service \
+    -p ActiveState -p SubState -p NRestarts -p MemoryCurrent
 
-echo 'Test text and image copying, persistence, and history (Super+V).'
-echo 'Automatic startup configuration was not changed.'
+journalctl --user -u cliphist.service -b -n 30 --no-pager
 
-#A few useful Bash concepts used here
+# 10. Enable automatic startup.
 
-#set -euo pipefail	
-#Makes the script more likely to stop on errors rather than silently continue.
+systemctl --user enable cliphist.service
 
-#mktemp -d	
-#Creates an isolated temporary directory for compilation.
-
-#trap ... EXIT	
-#Cleans up the temporary directory when the script exits.
-
-#fail()
-#A reusable function for reporting errors and stopping execution.
-
-#cmp -s	
-#Checks whether two files are identical without printing differences.
-
-#git rev-parse HEAD	
-#Verifies that we downloaded the exact source revision tested on Orfeas.
+# Boot-time startup ordering correction pending verification.

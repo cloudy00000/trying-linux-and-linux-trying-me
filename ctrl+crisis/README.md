@@ -1,7 +1,7 @@
 # Ctrl+Crisis
 
 **Date:** December 2026  
-**Status:** Functional — startup verification pending  
+**Status:** Functional - startup verification pending  
 **System:** Fedora 44 / KDE Plasma / Caelestia
 
 ## 1. Problem description
