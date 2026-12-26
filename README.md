@@ -63,10 +63,10 @@ A growing collection of my encounters with Linux. Some victorious, some ongoing,
 
 | # | Codename | Description | Date | Status |
 |---|---|---|---|---|
-| 01 | 12/2026 | Orfeas, Not Morfeas | Suspend and resume failures | Unresolved |
-| 02 | 12/2026 | The Two-Body Problem | Hybrid graphics, Nouveau failures and GPU power management | Temporarily stabilised |
-| 03 | 12/2026 | I Swear I Study Here | UniBo VPN connection failure |  Resolved |
-| 04 | 12/2026 | Blue-Edentulism | Bluetooth audio failures and Quickshell log flooding | Partially resolved |
-| 05 | 12/2026 | Ctrl+Crisis | Clipboard persistence and service restart loop | Functional and monitored |
-| 06 | 12/2026 | Klost in the Sauce | KWin tracker plugin incompatibility | Unresolved |
-| 07 | 12/2026 | Losing Connection | Wi-Fi connection failure through the graphical interface | Recovered |
+| 01 | 12/26 | Orfeas, Not Morfeas | Suspend and resume failures | Unresolved |
+| 02 | 12/26 | The Two-Body Problem | Hybrid graphics, Nouveau failures and GPU power management | Temporarily stabilised |
+| 03 | 12/26 | I Swear I Study Here | UniBo VPN connection failure |  Resolved |
+| 04 | 12/26 | Blue-Edentulism | Bluetooth audio failures and Quickshell log flooding | Partially resolved |
+| 05 | 12/26 | Ctrl+Crisis | Clipboard persistence and service restart loop | Functional and monitored |
+| 06 | 12/26 | Klost in the Sauce | KWin tracker plugin incompatibility | Unresolved |
+| 07 | 12/26 | Baby Im Losing Connection | Wi-Fi connection failure through the graphical interface | Recovered |
