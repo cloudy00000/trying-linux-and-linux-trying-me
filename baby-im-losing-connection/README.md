@@ -78,7 +78,7 @@ Wi-Fi password directly in the command.
 
 ## What is nmcli?
 
-nmcli is the command-line interface for NetworkManager,
+nmcli is the command-line interface for NetworkManager, (nm from network manager and cli from client)
 the service responsible for managing network connections
 on Fedora.
 
